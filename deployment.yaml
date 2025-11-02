@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docker-security-sample
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: docker-security-sample
+  template:
+    metadata:
+      labels:
+        app: docker-security-sample
+    spec:
+      containers:
+        - name: app
+          image: docker-security:latest
+          ports:
+            - containerPort: 8080
