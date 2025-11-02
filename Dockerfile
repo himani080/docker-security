@@ -5,6 +5,9 @@ RUN groupadd -r appuser && useradd -r -g appuser appuser
 
 WORKDIR /app
 
+# Upgrade pip first to fix CVE-2025-8869
+RUN pip install --no-cache-dir --upgrade pip==25.3
+
 # Install dependencies first (better layer caching)
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt && \
